@@ -1,0 +1,463 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Una invitación especial | Ortiz</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --gold: #d9bb7b;
+    --cream: #f8f0df;
+    --dark: #11120f;
+}
+
+body {
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at top, #383124, transparent 65%),
+      #11120f;
+    color: var(--cream);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.star {
+    position: absolute;
+    color: var(--gold);
+    animation: twinkle 3s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+    0%,100% { opacity: .15; transform: scale(.7); }
+    50% { opacity: .9; transform: scale(1.3); }
+}
+
+.screen {
+    min-height: 100vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 16px;
+    position: relative;
+    z-index: 1;
+}
+
+.screen.active {
+    display: flex;
+    animation: enter 1s ease;
+}
+
+@keyframes enter {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card {
+    width: 100%;
+    max-width: 550px;
+    text-align: center;
+    background: linear-gradient(145deg,#27251f,#171814);
+    border: 1px solid #aa8b54;
+    padding: 55px 32px;
+    position: relative;
+    box-shadow: 0 20px 70px #0009;
+}
+
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 9px;
+    border: 1px solid #b99a604f;
+    pointer-events: none;
+}
+
+.small-title {
+    color: var(--gold);
+    letter-spacing: 4px;
+    font-size: 10px;
+    margin-bottom: 25px;
+}
+
+h1, h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 400;
+}
+
+h1 {
+    font-size: clamp(37px, 8vw, 55px);
+    line-height: 1.2;
+}
+
+.gold {
+    color: var(--gold);
+    font-style: italic;
+}
+
+.ornament {
+    color: var(--gold);
+    margin: 25px 0;
+    letter-spacing: 8px;
+}
+
+.description {
+    font-size: 13px;
+    line-height: 2;
+    color: #d2c9b9;
+    max-width: 420px;
+    margin: 20px auto;
+}
+
+.main-photo {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    margin: 20px 0;
+    border: 1px solid #a88a55;
+    filter: brightness(.78);
+}
+
+button {
+    border: none;
+    padding: 15px 25px;
+    background: linear-gradient(110deg,#b18b4d,#ebd39d,#b18b4d);
+    color: #1b1914;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: .3s;
+    margin-top: 15px;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    filter: brightness(1.15);
+}
+
+.secondary {
+    background: transparent;
+    color: var(--gold);
+    border: 1px solid #a88a55;
+    margin-left: 8px;
+}
+
+.event-title {
+    font-size: 29px;
+    margin: 15px 0;
+}
+
+.info-box {
+    background: #ffffff08;
+    border: 1px solid #aa8b544d;
+    padding: 20px 15px;
+    margin: 25px 0;
+}
+
+.info-box p {
+    font-size: 12px;
+    color: #e1d6c3;
+    line-height: 2;
+}
+
+.info-box strong {
+    color: var(--gold);
+}
+
+input {
+    display: block;
+    width: 100%;
+    margin: 25px auto 10px;
+    padding: 15px;
+    background: #171814;
+    color: white;
+    border: 1px solid #a88a55;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    outline: none;
+}
+
+input:focus {
+    border-color: #f0d69e;
+}
+
+.footer {
+    margin-top: 35px;
+    color: var(--gold);
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-style: italic;
+}
+
+.message {
+    color: var(--gold);
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+@media(max-width:480px) {
+    .card {
+        padding: 45px 24px;
+    }
+
+    .main-photo {
+        height: 180px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="stars" id="stars"></div>
+
+<!-- PANTALLA 1: INTRODUCCIÓN -->
+
+<section class="screen active" id="inicio">
+<div class="card">
+
+    <div class="small-title">✦ UNA INVITACIÓN ESPECIAL ✦</div>
+
+    <div class="ornament">✧ ✦ ✧</div>
+
+    <h1>Hay momentos<br>que merecen<br><span class="gold">repetirse...</span></h1>
+
+    <p class="description">
+        Algunas personas, recuerdos y momentos
+        siempre encuentran la manera de volver a reunirnos.
+        <br><br>
+        Esta vez tenemos una ocasión especial
+        que queremos compartir contigo.
+    </p>
+
+    <div class="ornament">──────── ✦ ────────</div>
+
+    <p class="small-title">
+        TENEMOS ALGO PREPARADO PARA TI
+    </p>
+
+    <button onclick="mostrar('celebracion')">
+        ABRIR INVITACIÓN ✦
+    </button>
+
+    <div class="footer">Con cariño, Belén & Jazmín</div>
+
+</div>
+</section>
+
+
+<!-- PANTALLA 2: CELEBRACIÓN -->
+
+<section class="screen" id="celebracion">
+<div class="card">
+
+    <div class="small-title">✦ UNA NOCHE PARA RECORDAR ✦</div>
+
+    <h1>¡Celebremos<br>juntos!</h1>
+
+    <div class="ornament">✧ ✦ ✧</div>
+
+    <img
+      class="main-photo"
+      src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1000"
+      alt="Celebración elegante"
+    >
+
+    <p class="small-title">CUMPLEAÑOS & REENCUENTRO</p>
+
+    <h2 class="event-title">
+        ¡Es el cumpleaños de <span class="gold">Ortiz!</span>
+    </h2>
+
+    <p class="description">
+        Pero esta celebración será mucho más que un cumpleaños...
+        <br><br>
+        Será una oportunidad para volver a encontrarnos,
+        recordar aquellas anécdotas que nos hicieron reír,
+        compartir nuevas historias y revivir un poquito
+        de aquellos buenos tiempos de promoción.
+        <br><br>
+        Porque aunque pase el tiempo,
+        siempre habrá motivos para volver a reunirnos.
+    </p>
+
+    <div class="info-box">
+        <p>
+            <strong>¿QUÉ NOS ESPERA?</strong>
+            <br>
+            Una celebración especial, buena compañía,
+            muchas risas, recuerdos y momentos
+            que esperamos guardar con mucho cariño.
+        </p>
+        <br>
+        <p>
+            <strong>HORA Y LUGAR</strong>
+            <br>
+            Se compartirán una vez confirmada tu asistencia.
+        </p>
+    </div>
+
+    <p class="description">
+        ¡Nos encantaría que fueras parte de este reencuentro!
+    </p>
+
+    <button onclick="mostrar('confirmacion')">
+        ¡QUIERO ACOMPAÑARLOS! ✦
+    </button>
+
+    <br>
+
+    <button class="secondary" onclick="mostrar('inicio')">
+        VOLVER
+    </button>
+
+</div>
+</section>
+
+
+<!-- PANTALLA 3: CONFIRMACIÓN -->
+
+<section class="screen" id="confirmacion">
+<div class="card">
+
+    <div class="small-title">✦ RSVP · CONFIRMACIÓN ✦</div>
+
+    <div class="ornament">✧ ♡ ✧</div>
+
+    <h1>¿Contamos<br><span class="gold">contigo?</span></h1>
+
+    <p class="description">
+        Nos haría mucha ilusión contar con tu presencia.
+        <br><br>
+        Déjanos tu nombre para confirmar tu asistencia
+        y así poder compartirte los detalles
+        de esta celebración.
+    </p>
+
+    <div class="info-box">
+        <p>
+            <strong>UNA NOCHE ESPECIAL</strong>
+            <br>
+            Cumpleaños de Ortiz
+            <br>
+            Reencuentro de promoción
+        </p>
+    </div>
+
+    <input
+      type="text"
+      id="nombre"
+      maxlength="70"
+      placeholder="Escribe tu nombre completo"
+    >
+
+    <button onclick="confirmar()">
+        SÍ, ¡ASISTIRÉ! ✦
+    </button>
+
+    <p class="message" id="mensaje"></p>
+
+    <p class="description">
+        Gracias por formar parte de esta ocasión.
+        <br>
+        ¡Esperamos verte pronto!
+    </p>
+
+    <div class="footer">
+        Belén & Jazmín ♡
+    </div>
+
+    <button class="secondary" onclick="mostrar('celebracion')">
+        VOLVER
+    </button>
+
+</div>
+</section>
+
+
+<script>
+
+// Crear estrellas
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 45; i++) {
+    const star = document.createElement("span");
+    star.className = "star";
+    star.innerText = "✦";
+    star.style.left = Math.random() * 100 + "%";
+    star.style.top = Math.random() * 100 + "%";
+    star.style.fontSize = (Math.random() * 10 + 6) + "px";
+    star.style.animationDelay = Math.random() * 4 + "s";
+    stars.appendChild(star);
+}
+
+// Cambiar de pantalla
+function mostrar(id) {
+    document.querySelectorAll(".screen").forEach(pantalla => {
+        pantalla.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+// Confirmación por WhatsApp
+function confirmar() {
+
+    const nombre = document.getElementById("nombre").value.trim();
+    const mensaje = document.getElementById("mensaje");
+
+    if (!nombre) {
+        mensaje.innerText = "Primero necesitamos saber tu nombre ♡";
+        return;
+    }
+
+    const telefono = "59163066055";
+
+    const texto =
+    "¡Hola, Belen! ✨\n\n" +
+    "Confirmo mi asistencia al cumpleaños y reencuentro de promoción de Ortiz. 🎂\n\n" +
+    "Mi nombre es: " + nombre + "\n\n" +
+    "¡Espero con muchas ganas esta celebración!";
+
+    const url = "https://wa.me/" + telefono +
+    "?text=" + encodeURIComponent(texto);
+
+    window.open(url, "_blank");
+
+    mensaje.innerText =
+    "¡Qué alegría! ♡ Recuerda enviar el mensaje por WhatsApp para completar tu confirmación.";
+}
+
+</script>
+
+</body>
+</html>
